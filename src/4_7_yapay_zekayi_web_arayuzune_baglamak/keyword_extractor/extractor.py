@@ -4,7 +4,7 @@ import os
 
 # NOT: Öğrencilere OpenAI API'sinin ücretli olduğunu (veya deneme kredisi gerektiğini)
 # mutlaka hatırlat.
-MY_API_KEY = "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"
+MY_API_KEY = "YOUR_OPENAI"
 
 class KeywordExtractor:
     def __init__(self):
