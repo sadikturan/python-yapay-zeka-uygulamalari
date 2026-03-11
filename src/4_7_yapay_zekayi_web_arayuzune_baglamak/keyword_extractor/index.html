@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI İçerik Asistanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4 text-slate-800"
+  >
+    <div
+      class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100"
+    >
+      <div class="bg-slate-900 p-8 text-center relative overflow-hidden">
+        <div
+          class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
+        ></div>
+        <h1 class="text-3xl font-bold text-white mb-2">AI İçerik Asistanı</h1>
+        <p class="text-slate-400 text-sm">
+          İstediğiniz analizi seçin ve sonucu görün.
+        </p>
+      </div>
+
+      <div class="p-8 pb-4">
+        <textarea
+          id="inputText"
+          rows="5"
+          class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none text-slate-700"
+          placeholder="Metnini buraya yapıştır..."
+        ></textarea>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <button
+            id="btnKeywords"
+            class="flex items-center justify-center gap-2 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-bold py-3 rounded-xl transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11.536 9.636a6 6 0 113.637 3.637l-.001.001 4.5 4.5m0-9a2 2 0 110 4"
+              ></path>
+            </svg>
+            <span>Anahtar Kelimeleri Bul</span>
+          </button>
+
+          <button
+            id="btnHashtags"
+            class="flex items-center justify-center gap-2 bg-pink-50 text-pink-700 hover:bg-pink-100 border border-pink-200 font-bold py-3 rounded-xl transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"
+              ></path>
+            </svg>
+            <span>Hashtag Üret</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-8 pt-0 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div id="areaKeywords" class="hidden">
+          <h3
+            class="font-bold text-sm text-slate-400 mb-3 uppercase tracking-wider"
+          >
+            SEO Kelimeleri
+          </h3>
+          <div id="containerKeywords" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="areaHashtags" class="hidden">
+          <h3
+            class="font-bold text-sm text-slate-400 mb-3 uppercase tracking-wider"
+          >
+            Sosyal Medya
+          </h3>
+          <div id="containerHashtags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // 1. API ADRESİ
+      // Python (FastAPI) sunucumuzun adresi.
+      const API_BASE_URL = "http://127.0.0.1:8000";
+
+      // 2. DOM ELEMENTLERİNİ SEÇME
+      // HTML'deki id="..." ile verdiğimiz isimleri burada yakalıyoruz.
+      // Böylece "elements.input" dediğimizde metin kutusuna hükmedebiliriz.
+      const elements = {
+        input: document.getElementById("inputText"), // Yazı yazılan alan
+        btnKeywords: document.getElementById("btnKeywords"), // Mavi buton
+        btnHashtags: document.getElementById("btnHashtags"), // Pembe buton
+        areaKeywords: document.getElementById("areaKeywords"), // Sonuçların görüneceği mavi alan (başlık dahil)
+        areaHashtags: document.getElementById("areaHashtags"), // Sonuçların görüneceği pembe alan
+        containerKeywords: document.getElementById("containerKeywords"), // Kelimelerin içine dolacağı kutu
+        containerHashtags: document.getElementById("containerHashtags"), // Hashtaglerin içine dolacağı kutu
+      };
+
+      // BUTON DURUMUNU YÖNETME
+      // Butona basılınca dönen bir simge (spinner) ekler, işlem bitince eski haline getirir.
+      const setLoading = (button, isLoading, originalText) => {
+        if (isLoading) {
+          button.disabled = true; // Tıklamayı engelle
+          // Tailwind CSS ile dönen loading ikonu
+          button.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      Analiz Ediliyor...
+    `;
+        } else {
+          button.disabled = false; // Tekrar tıklanabilir yap
+          button.innerHTML = originalText; // Eski yazıyı geri getir (örn: "Hashtag Üret")
+        }
+      };
+
+      // SONUÇ KUTUCUĞU OLUŞTURMA (CHIP)
+      // Gelen her bir kelime için yeni bir <span> etiketi oluşturur ve renklendirir.
+      const createChip = (text, type) => {
+        const span = document.createElement("span");
+        // Ortak stil özellikleri (animasyon, font, vb.)
+        span.className =
+          "fade-in px-4 py-2 rounded-lg text-sm font-semibold shadow-sm transition-transform hover:scale-105 cursor-default";
+
+        // Mavi mi Pembe mi olacak?
+        if (type === "blue") {
+          span.classList.add(
+            "bg-blue-100",
+            "text-blue-700",
+            "border",
+            "border-blue-200"
+          );
+        } else {
+          span.classList.add(
+            "bg-pink-100",
+            "text-pink-700",
+            "border",
+            "border-pink-200"
+          );
+        }
+
+        span.textContent = text;
+        return span;
+      };
+
+      // API İSTEĞİ YAPAN ANA FONKSİYON
+      // async/await kullanıyoruz çünkü sunucudan cevap gelmesi zaman alır.
+      async function handleRequest(
+        endpoint,
+        resultKey,
+        container,
+        area,
+        button,
+        styleType
+      ) {
+        // 1. Metni al ve temizle
+        const text = elements.input.value.trim();
+
+        // 2. Basit kontrol (Boş mu? Kısa mı?)
+        if (!text || text.length < 10) {
+          alert("Lütfen analiz için en az 10 karakterlik bir metin girin.");
+          return;
+        }
+
+        // Butonun içindeki orijinal yazıyı (ikon+yazı) hafızada tut
+        const originalContent = button.innerHTML;
+
+        try {
+          // 3. Yükleniyor moduna geç
+          setLoading(button, true);
+
+          // Eski sonuçları temizle ve alanı gizle (temiz bir sayfa için)
+          container.innerHTML = "";
+          area.classList.add("hidden");
+
+          // 4. Python Backend'e istek at (POST)
+          const response = await fetch(`${API_BASE_URL}/api/${endpoint}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text }), // Python'daki Pydantic modeli bu JSON'ı bekliyor
+          });
+
+          // Hata var mı kontrol et (Örn: Sunucu kapalıysa veya 500 hatası varsa)
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || "Bir hata oluştu");
+          }
+
+          // 5. Cevabı al
+          const data = await response.json();
+          const items = data[resultKey]; // Gelen JSON içinden 'keywords' veya 'hashtags' listesini al
+
+          // 6. Listeyi döngüye sok ve ekrana bas
+          items.forEach((item) => {
+            const chip = createChip(item, styleType); // Yukarıdaki createChip fonksiyonunu kullan
+            container.appendChild(chip);
+          });
+
+          // Sonuç alanını görünür yap
+          area.classList.remove("hidden");
+        } catch (error) {
+          // Bir hata olduysa konsola yaz ve kullanıcıya göster
+          console.error("Hata:", error);
+          alert(`Hata: ${error.message}`);
+        } finally {
+          // 7. İşlem bitince (başarılı veya hatalı) butonu eski haline getir
+          setLoading(button, false, originalContent);
+        }
+      }
+
+      // Mavi butona tıklanınca
+      elements.btnKeywords.addEventListener("click", () => {
+        handleRequest(
+          "keywords", // URL'in sonu (/api/keywords)
+          "keywords", // JSON cevabındaki anahtar
+          elements.containerKeywords,
+          elements.areaKeywords,
+          elements.btnKeywords,
+          "blue" // Renk teması
+        );
+      });
+
+      // Pembe butona tıklanınca
+      elements.btnHashtags.addEventListener("click", () => {
+        handleRequest(
+          "hashtags",
+          "hashtags",
+          elements.containerHashtags,
+          elements.areaHashtags,
+          elements.btnHashtags,
+          "pink"
+        );
+      });
+    </script>
+  </body>
+</html>

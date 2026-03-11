@@ -1,0 +1,12 @@
+{
+    "liveServer.settings.ignoreFiles": [
+        "**/*.db",
+        "**/*.sqlite",
+        "**/*.db-journal"
+    ],
+    "files.watcherExclude": {
+        "**/*.db": true,
+        "**/*.sqlite": true,
+        "**/*.db-journal": true
+    }
+}

@@ -1,0 +1,44 @@
+# CleanBot X-500 Akıllı Robot Süpürge Kullanım Kılavuzu
+
+## 1. Ürün Tanıtımı ve Teknik Özellikler
+CleanBot X-500, ev temizliğini otomatize etmek için tasarlanmış, Lidar navigasyon destekli bir robot süpürgedir. Hem süpürme hem de paspaslama (mop) özelliği bulunur.
+
+**Teknik Özellikler:**
+* **Model:** CB-X500
+* **Emiş Gücü:** 4000 Pa (Turbo Modunda)
+* **Batarya Kapasitesi:** 5200 mAh
+* **Çalışma Süresi:** Standart modda 150 dakika, Turbo modda 90 dakika.
+* **Toz Haznesi:** 450 ml
+* **Su Haznesi:** 250 ml
+* **Gürültü Seviyesi:** 65 dB (Standart Mod)
+* **Tırmanma Kabiliyeti:** 2 cm'ye kadar olan engelleri aşabilir.
+* **Garanti Süresi:** 2 Yıl
+
+## 2. İlk Kurulum ve Şarj Etme
+Robotu kullanmaya başlamadan önce aşağıdaki adımları takip edin:
+
+1.  **İstasyon Kurulumu:** Şarj istasyonunu düz bir zemine, duvara yaslı şekilde yerleştirin. İstasyonun sağında ve solunda 50 cm, önünde ise 1.5 metre boşluk bıraktığınızdan emin olun.
+2.  **Yan Fırçalar:** Kutudan çıkan "L" (Sol) ve "R" (Sağ) işaretli yan fırçaları robotun altındaki ilgili yuvalara "tık" sesi gelene kadar bastırın.
+3.  **Şarj:** Robotu ilk kullanımdan önce en az 6 saat şarj edin. Robot şarj istasyonuna yerleştirildiğinde güç düğmesi beyaz renkte yanıp sönecektir.
+
+## 3. Bakım ve Temizlik
+Cihazın performansını korumak için düzenli bakım şarttır.
+
+* **Ana Fırça:** Haftada bir kez çıkarılıp temizlenmelidir. Fırçaya dolanan saçları kesmek için kutudan çıkan temizlik bıçağını kullanın.
+* **HEPA Filtre:** Toz haznesinin üzerindedir. Yıkanabilir değildir. 2 haftada bir hafifçe vurarak tozunu dökün, 6 ayda bir yenisiyle değiştirin.
+* **Sensörler:** Robotun düşme sensörlerini ve şarj temas noktalarını ayda bir kez kuru, yumuşak bir bezle silin.
+
+## 4. Sorun Giderme (Hata Kodları)
+Robot bir sorunla karşılaştığında sesli uyarı verir ve uygulama üzerinden bir hata kodu gönderir.
+
+| Hata Kodu | Anlamı | Çözüm |
+| :--- | :--- | :--- |
+| **Hata 1** | Lidar Sensörü Sıkıştı | Lidar kulesinin (üstteki çıkıntı) içine yabancı cisim kaçıp kaçmadığını kontrol edin ve hafifçe döndürün. |
+| **Hata 4** | Düşme Sensörü Kirliliği | Robotu ters çevirin ve alt kısımdaki 4 adet siyah sensörü kuru bezle silin. |
+| **Hata 7** | Tekerlek Askıda | Robot yerden kesilmiş veya bir engele takılmış olabilir. Robotu düz bir zemine koyup yeniden başlatın. |
+| **Hata 12** | Batarya Düşük | Robot şarj istasyonunu bulamıyor. Manuel olarak istasyona yerleştirin. |
+
+## 5. Güvenlik Uyarıları
+* Cihazı ıslak zeminlerde (banyo vb.) kullanmayınız.
+* Yanan sigara izmariti veya keskin cam parçalarını süpürmesi için kullanmayınız.
+* Sadece orijinal CleanBot şarj adaptörünü (Model: CB-AC20) kullanın.

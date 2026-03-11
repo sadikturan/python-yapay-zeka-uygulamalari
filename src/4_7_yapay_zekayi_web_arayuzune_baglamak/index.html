@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI İçerik Asistanı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 min-h-screen flex flex-col items-center justify-center p-4 text-slate-800"
+  >
+    <div
+      class="w-full max-w-4xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100"
+    >
+      <div class="bg-slate-900 p-8 text-center relative overflow-hidden">
+        <div
+          class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
+        ></div>
+        <h1 class="text-3xl font-bold text-white mb-2">AI İçerik Asistanı</h1>
+        <p class="text-slate-400 text-sm">
+          İstediğiniz analizi seçin ve sonucu görün.
+        </p>
+      </div>
+
+      <div class="p-8 pb-4">
+        <textarea
+          id="inputText"
+          rows="5"
+          class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none text-slate-700"
+          placeholder="Metnini buraya yapıştır..."
+        ></textarea>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <button
+            id="btnKeywords"
+            class="flex items-center justify-center gap-2 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-bold py-3 rounded-xl transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11.536 9.636a6 6 0 113.637 3.637l-.001.001 4.5 4.5m0-9a2 2 0 110 4"
+              ></path>
+            </svg>
+            <span>Anahtar Kelimeleri Bul</span>
+          </button>
+
+          <button
+            id="btnHashtags"
+            class="flex items-center justify-center gap-2 bg-pink-50 text-pink-700 hover:bg-pink-100 border border-pink-200 font-bold py-3 rounded-xl transition-all"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"
+              ></path>
+            </svg>
+            <span>Hashtag Üret</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-8 pt-0 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div id="areaKeywords" class="hidden">
+          <h3
+            class="font-bold text-sm text-slate-400 mb-3 uppercase tracking-wider"
+          >
+            SEO Kelimeleri
+          </h3>
+          <div id="containerKeywords" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="areaHashtags" class="hidden">
+          <h3
+            class="font-bold text-sm text-slate-400 mb-3 uppercase tracking-wider"
+          >
+            Sosyal Medya
+          </h3>
+          <div id="containerHashtags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
